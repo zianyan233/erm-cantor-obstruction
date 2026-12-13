@@ -1,0 +1,77 @@
+def Anchor.approximate : {X H : Type} → [inst : MeasurableSpace X] → MeasureTheory.Measure X → (H → Set X) → Prop :=
+fun {X H} [MeasurableSpace X] P F => ∀ (ε : ENNReal), 0 < ε → ∃ h, P (F h) < ε
+def Anchor.Universal : {X H : Type} → [MeasurableSpace X] → (H → Set X) → Set (Anchor.Rule X H) → Prop :=
+fun {X H} [MeasurableSpace X] F D =>
+  ∀ (P : MeasureTheory.Measure X),
+    MeasureTheory.IsProbabilityMeasure P →
+      Anchor.approximate P F → ∀ A ∈ D, Filter.Tendsto (Anchor.risk F P A) Filter.atTop (nhds 0)
+def Anchor.rulesFor : {X H : Type} → [MeasurableSpace X] → [MeasurableSpace H] → (H → Set X) → Set (Anchor.Rule X H) :=
+fun {X H} [MeasurableSpace X] [MeasurableSpace H] F => {A | Anchor.Minimizes F A ∧ ∀ (n : ℕ), Anchor.regularRule (A n)}
+def Anchor.regularRule : {X H : Type} → [MeasurableSpace X] → [MeasurableSpace H] → (X → H) → Prop :=
+fun {X H} [MeasurableSpace X] [MeasurableSpace H] f =>
+  ∀ (P : MeasureTheory.Measure X), MeasureTheory.IsFiniteMeasure P → MeasureTheory.NullMeasurable f P
+def Anchor.Minimizes : {X H : Type} → (H → Set X) → Anchor.Rule X H → Prop :=
+fun {X H} F D => ∀ (n : ℕ) (w : Anchor.Word n X) (i : H), Anchor.count F w (D n w) ≤ Anchor.count F w i
+def Anchor.Collapse : {X H : Type} → [MeasurableSpace X] → [MeasurableSpace H] → (H → Set X) → Prop :=
+fun {X H} [MeasurableSpace X] [MeasurableSpace H] F =>
+  ∃ P,
+    MeasureTheory.IsProbabilityMeasure P ∧
+      (∃ h, P (F h) = 0) ∧
+        ∀ (r : ℕ → ENNReal),
+          (∀ (n : ℕ), r n < 1) → ∃ A ∈ Anchor.rulesFor F, ∀ (n : ℕ), 0 < n → r n ≤ Anchor.risk F P A n
+def Anchor.BinaryPattern : {X H : Type} → (H → X → Bool) → [MetricSpace X] → Prop :=
+fun {X H} h [MetricSpace X] =>
+  ∃ f,
+    Topology.IsClosedEmbedding f ∧
+      ∃ t b,
+        (∀ (p : Anchor.Branch), h t (f p) = b) ∧
+          ∀ (A : Set Anchor.Branch),
+            A.Finite →
+              A.Nonempty →
+                ∀ (B : Set Anchor.Branch),
+                  IsCompact B → Disjoint A B → ∃ i, (∀ p ∈ A, h i (f p) = b) ∧ ∀ q ∈ B, h i (f q) ≠ b
+Anchor.selectBorel {X H : Type} [MeasurableSpace X] [MeasurableSpace H] [StandardBorelSpace X] [StandardBorelSpace H]
+  [Nonempty H] {R : Set (X × H)} (hr : MeasurableSet R) :
+  (∀ (P : MeasureTheory.Measure X),
+      MeasureTheory.IsFiniteMeasure P → MeasureTheory.NullMeasurableSet (Anchor.proj R) P) ∧
+    ∃ a, Anchor.regularRule a ∧ ∀ x ∈ Anchor.proj R, (x, a x) ∈ R
+Anchor.borelCriterion {X H : Type} [MeasurableSpace X] [MeasurableSpace H] [MetricSpace X] [SecondCountableTopology X]
+  [BorelSpace X] [StandardBorelSpace H] [Nonempty H] (h : H → X → Bool) [TopologicalSpace.IsCompletelyMetrizableSpace X]
+  (hm : Measurable fun p => h p.1 p.2) :
+  Anchor.Universal (Anchor.errorSet h) (Anchor.rulesFor (Anchor.errorSet h)) ↔ ¬Anchor.BinaryPattern h
+Anchor.measurableCriterion {X H : Type} [MeasurableSpace X] [MeasurableSpace H] (F : H → Set X) (color : X → Bool)
+  (hm : ∀ (h : H), MeasurableSet (F h)) (hc : Measurable color) (ok : Anchor.Legal F (Anchor.rulesFor F)) :
+  ¬Anchor.Universal F (Anchor.rulesFor F) ↔ (Anchor.rulesFor F).Nonempty ∧ Anchor.ChartPattern F color
+Anchor.obstructionCollapse {X H : Type} [MeasurableSpace X] [MeasurableSpace H] [MetricSpace X]
+  [SecondCountableTopology X] [BorelSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [StandardBorelSpace H]
+  [Nonempty H] (h : H → X → Bool) (hm : Measurable fun p => h p.1 p.2) :
+  Anchor.BinaryPattern h ↔ Anchor.Collapse (Anchor.errorSet h)
+Anchor.uniformInRules {X H : Type} [MeasurableSpace X] [MeasurableSpace H] (F : H → Set X) :
+  Anchor.Universal F (Anchor.rulesFor F) ↔ Anchor.AllAtOnce F
+def Anchor.ChartPattern : {X H : Type} → [MeasurableSpace X] → [MeasurableSpace H] → (H → Set X) → (X → Bool) → Prop :=
+fun {X H} [MeasurableSpace X] [MeasurableSpace H] F color =>
+  ∃ Q,
+    MeasureTheory.IsProbabilityMeasure Q ∧
+      (∃ t b, Q (F t) = 0 ∧ Q {x | color x ≠ b} = 0) ∧ ∃ c, 0 < c ∧ Anchor.chartPressure Q F c Set.univ
+def Anchor.Chart : {X H : Type} →
+  [MeasurableSpace X] → [MeasurableSpace H] → (H → Set X) → Set H → {k : ℕ} → Set (Anchor.Word k X) → Prop :=
+fun {X H} [MeasurableSpace X] [MeasurableSpace H] F B {k} D =>
+  MeasurableSet D ∧ ∃ f, Anchor.regularRule f ∧ ∀ w ∈ D, f w ∈ B ∧ ∀ (j : Fin k), w j ∉ F (f w)
+def Anchor.chartPressure : {X H : Type} →
+  [inst : MeasurableSpace X] → [MeasurableSpace H] → MeasureTheory.Measure X → (H → Set X) → ENNReal → Set X → Prop :=
+fun {X H} [MeasurableSpace X] [MeasurableSpace H] P F c R =>
+  ∀ (m : ℕ) (E : Anchor.Word m (Set X)),
+    (∀ (i : Fin m), MeasurableSet (E i)) →
+      (∀ (i : Fin m), E i ⊆ R) →
+        (∀ (i : Fin m), P (E i) ≠ 0) → ∀ (k : ℕ), 0 < k → Anchor.fullChart P F (Anchor.tests P F E c) k
+def Anchor.tests : {X H : Type} →
+  [inst : MeasurableSpace X] →
+    MeasureTheory.Measure X → (H → Set X) → {m : ℕ} → Anchor.Word m (Set X) → ENNReal → Set H :=
+fun {X H} [MeasurableSpace X] P F {m} E c => {h | ∀ (i : Fin m), c * P (E i) < P (E i ∩ F h)}
+def Anchor.Legal : {X H : Type} → [MeasurableSpace X] → (H → Set X) → Set (Anchor.Rule X H) → Prop :=
+fun {X H} [MeasurableSpace X] F D =>
+  ∀ A ∈ D,
+    Anchor.Minimizes F A ∧
+      ∀ (P : MeasureTheory.Measure X),
+        MeasureTheory.IsProbabilityMeasure P →
+          Anchor.approximate P F → ∀ (n : ℕ), AEMeasurable (fun w => P (F (A n w))) (Anchor.law P n)

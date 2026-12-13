@@ -1,0 +1,27 @@
+{
+  "title": "A Cantor Obstruction to Universal Learning by Empirical Risk Minimization",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "We characterize when every empirical risk minimizer is universally consistent, answering the qualitative question of Hanneke and Xu. For Polish inputs and jointly Borel binary hypothesis families with standard Borel parameters, failure is equivalent to a Cantor-space obstruction. One fixed distribution then realizes, for each prescribed sequence below one, an ERM with expected error at least that sequence at every sample size. For general measurable spaces we give a separate finite-test characterization under the well-definedness assumptions for risk and expectation. The result does not answer the numbered rate question.",
+  "verification": "Lean 4.33.1 + Mathlib, six proof modules and 188 standard-only axiom probes; independent exact and cold kernel checks. See AUDIT.md for definitions and assumptions.",
+  "aiDisclosure": "AI tools assisted mathematical exploration, drafting and Lean formalization. This is an independent preprint, not a peer-reviewed conference publication.",
+  "sourceVenue": "NeurIPS 2024",
+  "sourceUrl": "https://proceedings.neurips.cc/paper_files/paper/2024/file/d2e48b68e0b91f8b1c2ac8acb929c5e5-Paper-Conference.pdf#page=4",
+  "problemSources": [
+    {
+      "label": "NeurIPS 2024 · qualitative ERM question, p. 4",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/d2e48b68e0b91f8b1c2ac8acb929c5e5-Paper-Conference.pdf#page=4"
+    }
+  ]
+}

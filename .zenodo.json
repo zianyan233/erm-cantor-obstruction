@@ -1,0 +1,20 @@
+{
+  "title": "A Cantor Obstruction to Universal Learning by Empirical Risk Minimization",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "We characterize when every empirical risk minimizer is universally consistent, answering the qualitative question of Hanneke and Xu. For Polish inputs and jointly Borel binary hypothesis families with standard Borel parameters, failure is equivalent to a Cantor-space obstruction. One fixed distribution then realizes, for each prescribed sequence below one, an ERM with expected error at least that sequence at every sample size. For general measurable spaces we give a separate finite-test characterization under the well-definedness assumptions for risk and expectation. The result does not answer the numbered rate question.",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "empirical risk minimization",
+    "universal consistency",
+    "learning theory",
+    "Lean 4"
+  ]
+}

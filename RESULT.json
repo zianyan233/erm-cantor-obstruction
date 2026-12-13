@@ -1,0 +1,30 @@
+{
+  "status": "SOLVED",
+  "headline": "Failure of universal ERM learning is equivalent to a finite-test interpolation obstruction; for Borel binary families it is equivalent to finite-versus-compact separation on a Cantor set.",
+  "origin": "Hanneke and Xu, Universal Rates of Empirical Risk Minimization, NeurIPS 2024, unnumbered question on p. 4.",
+  "scope": "Qualitative realizable convergence of every universally measurable ERM. The unnumbered problem before Section 1.2, not Question 1 on rates or an agnostic classification. On general measurable spaces the source expectations must be defined. The selector-free Cantor theorem uses Polish inputs and joint Borel evaluation on a nonempty standard Borel parameter class.",
+  "review": "Independent internal adversarial review passed on the frozen proof. The released proof and verification scripts are byte-identical. Not external peer review or a claim of publication priority.",
+  "theorems": [
+    "Anchor.measurableCriterion: finite-test chart characterization on arbitrary measurable spaces, including vacuous families.",
+    "Anchor.characterization: outer-probability envelope criterion without a choice assumption.",
+    "Anchor.borelCriterion: universal convergence iff absence of the Cantor obstruction.",
+    "Anchor.obstructionCollapse: one fixed law with a genuine teacher; for each sequence 0 ≤ r_n < 1, one ERM chosen for that sequence has expected error at least r_n at every n ≥ 1.",
+    "Anchor.selectBorel, Anchor.selectScore: analytic selection and integer minimization.",
+    "Anchor.uniformInRules, Anchor.mixtureBound: diagonal uniformity at each fixed law and closure under independent mixtures."
+  ],
+  "lean_files": [
+    "lean/AnchorPattern/Fusion.lean",
+    "lean/AnchorPattern/Charges.lean",
+    "lean/AnchorPattern/Tensor.lean",
+    "lean/AnchorPattern/Dichotomy.lean",
+    "lean/AnchorPattern/Selectors.lean",
+    "lean/AnchorPattern/Arbitrary.lean",
+    "lean/AnchorPattern.lean"
+  ],
+  "lean_version": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axiom_probes": 188,
+  "verify_cmd": "bash verification/replay.sh",
+  "used_offline_cmd": "bash verification/replay.sh --local",
+  "origin_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/d2e48b68e0b91f8b1c2ac8acb929c5e5-Paper-Conference.pdf#page=4"
+}

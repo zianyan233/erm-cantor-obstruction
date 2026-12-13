@@ -1,0 +1,251 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}\usepackage{lmodern}
+\else
+  \usepackage{unicode-math}
+\fi
+\usepackage{xcolor,hyperref}
+\definecolor{ink}{RGB}{19,70,96}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={A Cantor Obstruction to Universal Learning by Empirical Risk Minimization},
+  pdfauthor={Yuanhongde Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\unskip\nobreak\hfill$\square$\par}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\CC}{\{0,1\}^{\N}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\UUU}{\mathcal V}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.07}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A Cantor Obstruction to Universal Learning\\[3pt] by Empirical Risk Minimization\par}
+\vspace{8pt}
+{\large Yuanhongde Wang}\quad\href{https://orcid.org/0009-0002-0915-1481}{0009-0002-0915-1481}
+\end{center}
+
+\begin{abstract}
+When does every empirical risk minimizer learn every fixed realizable distribution? For a jointly Borel family of binary classifiers with standard Borel parameters and Polish inputs, failure is equivalent to a topological obstruction. One classifier gives a constant label on a Cantor set. For each nonempty finite subset and each disjoint compact subset, some classifier preserves that label on the former and flips it on the latter. If learning fails, there is one fixed distribution with a genuine target such that for every sequence $0\le r_n<1$ an empirical risk minimizer chosen for the sequence has expected error at least $r_n$ at every $n\ge1$. For arbitrary measurable spaces we give a finite-test criterion that keeps track of measurable interpolation. Its proof uses only the well-definedness of the learning curves and does not assume a measurable worst-case selector. The main results, including the selection argument for Borel families, are formalized in Lean.
+\end{abstract}
+
+\section{Which empirical minimizers learn?}
+In the unnumbered question immediately before Section~1.2, Hanneke and Xu \cite[p.~4]{hx} ask for a characterization of universal learnability by empirical risk minimization (ERM). Their Question~1 asks instead about rates for classes already known to have this property. A class may learn arbitrarily slowly; this is different from failure of convergence. Their subsequent agnostic rate classification \cite[Theorem~5]{hx25} puts infinite-VC classes in a category of at least arbitrarily slow rates. It does not settle this qualitative realizable question.
+
+Let $X$ be a measurable space, $Z=X\times\{0,1\}$ and $\HH$ a family of measurable binary classifiers. Classifiers may be indexed by a measurable space $H$ with repetitions. We use $h$ both for an index and its classifier. Put
+\[
+ F_h=\{(x,y):h(x)\ne y\},\qquad
+ L_P(h)=P(F_h),\qquad
+ V(w)=\{h:w_i\notin F_h\text{ for all }i\}.
+\]
+A probability $P$ on $Z$ is realizable when $\inf_h L_P(h)=0$; attainment is \emph{not} required. For each $n\ge1$, an ERM $A_n:Z^n\to H$ is universally measurable and minimizes the number of mistakes on every input, including inputs with empty version space. Universally measurable means measurable in the completion for each finite measure. Let $\DD$ be all sequences of these rules. This is the convention on p.~2 and in Appendix~A, Definition~8 of \cite{hx}; the tuple representation does not require a permutation-invariant tie break. Write
+\[
+ R_n(P,A)=\int_{Z^n} L_P(A_n(w))\,dP^n(w).
+\]
+The qualitative question, distinct from a common rate function, is whether
+\begin{equation}\label{eq:univ}
+   \text{for every realizable }P,\qquad
+   \text{for every } A\in\DD,\qquad R_n(P,A)\longrightarrow 0 .
+\end{equation}
+The convergence in \eqref{eq:univ} is automatically uniform over $A$ at fixed $P$: otherwise choose a violating rule separately at each of infinitely many sizes, and use an arbitrary baseline at the other sizes. The result is itself a single member of $\DD$. Hence independent mixtures of such rules, even with different mixing laws at different sizes, obey the same fixed-law bound when their risks are defined. The source formulates deterministic maps, and deterministic witnesses suffice below. There is no supremum over $P$.
+
+\paragraph{Measurability convention.}
+The source does not specify a sigma algebra on the output class. For the general statement we allow any such sigma algebra and assume exactly that the expectations above are well-defined: for each $A\in\DD$ and realizable $P$, the integrands are measurable for the completion of $P^n$. This condition holds, for example, if each map $h\mapsto L_P(h)$ is measurable. We do not infer it from measurability of individual classifiers. The first theorem has neither an additional well-posedness assumption nor a selection assumption.
+
+\begin{theorem}[Cantor obstruction]\label{thm:cantor}
+Let $X$ be Polish with its Borel sets, let $H$ be nonempty standard Borel, and suppose $(h,x)\mapsto h(x)$ is Borel. The following are equivalent.
+\begin{enumerate}
+\item Universal convergence \eqref{eq:univ} fails.
+\item There are a set $K\subseteq X$ homeomorphic to $\CC$, a classifier $t\in H$ and a bit $b$ such that $t|_K=b$, and
+\begin{equation}\label{eq:pat}
+\begin{gathered}
+ \text{for every nonempty finite } A\subseteq K
+ \text{ and every compact } B\subseteq K\mathbin{\backslash} A,\\
+ \text{some } h\in H \text{ satisfies } h|_A=b,\qquad h|_B=1-b .
+\end{gathered}
+\end{equation}
+\item There is one law $Q$ with an actual zero-error classifier such that for every sequence $0\le r_n<1$ there is a single $A\in\DD$ with $R_n(Q,A)\ge r_n$ for all $n\ge1$.
+\end{enumerate}
+In (3), the law can be diffuse with constant label. The inequality is a lower bound, not an assertion of equality. For any fixed compatible Polish topology on a standard Borel input, (2) is an equivalent test.
+\end{theorem}
+
+The quantifier on $B$ matters. On $[0,1]$ the finite-set indicators shatter every finite set and violate the universal Glivenko--Cantelli property: the sample itself has empirical mass one and Lebesgue mass zero. Yet (2) is impossible. The teacher cannot be constant one on $K$, and a finite-set indicator cannot be one on an infinite compact subset away from an anchor. Adding the all-ones classifier supplies a teacher for which finite-set indicators can keep any prescribed anchors. Both families can be indexed by finite tuples with Borel evaluation (and a separate constant). This recovers the distinction in \cite[Example~5]{hx}: with the extra classifier a \emph{bad} ERM can have error one, not every tie break must do so. Universal Glivenko--Cantelli criteria such as \cite[Theorem~1.3]{vh}, which also has a separability condition, concern a different property.
+
+\section{Interpolation on general measurable spaces}
+For the next theorem no topology or countability is assumed. A chart of order $k$ is a measurable domain $D\subseteq Z^k$ and a universally measurable map $g:Z^k\to H$ with $g(w)\in V(w)$ for every $w\in D$. We place no constraint on $g$ off $D$. A chart has values in $B\subseteq H$ if $g(w)\in B$ throughout $D$.
+
+\begin{definition}[Finite-test obstruction]\label{def:pressure}
+A probability $Q$ on $Z$ and a number $c>0$ form an obstruction if $Q$ has a constant label and a zero-error classifier and the following holds. For each finite list of positive-$Q$-mass measurable sets $E_1,\ldots,E_m$ and each $k\ge1$, there is a chart of order $k$ with $Q^k(D)=1$ and
+\begin{equation}\label{eq:battery}
+ Q(E_j\cap F_{g(w)})>c Q(E_j)
+ \quad\text{for every }w\in D,\quad j=1,\ldots,m .
+\end{equation}
+\end{definition}
+The same $Q,c$ must work for all lists and orders; the chart may depend on both. This is a simultaneous local error condition, not a bound on the average loss of one prespecified learner.
+
+\begin{theorem}[General criterion]\label{thm:general}
+Under the well-posedness convention, \eqref{eq:univ} fails if and only if $\DD\ne\varnothing$ and there is a finite-test obstruction. In particular no measurability of an unrestricted union over $H$ is needed.
+\end{theorem}
+
+One direction is immediate. Use the single test $E_1=Z$ at every $k$, and on each measurable domain substitute the indicated chart for the baseline ERM. This is a globally defined ERM: the chart makes zero mistakes there, and we did not modify the baseline elsewhere. Its expected error is at least $c$ at every size. For the other direction we first prove a measure-theoretic amplification lemma.
+
+\begin{lemma}[Block bound for charts]\label{lem:block}
+Fix $P$, $B\subseteq H$, and $k\ge1$, with $H$ nonempty. Among domains of order-$k$ charts with values in $B$ there is a domain $D$ containing all the others modulo $P^k$-null sets. Writing $p=P^k(D)$, every domain $E$ of order $n$ with values in $B$ satisfies
+\[
+                    P^n(E)\le p^{\lfloor n/k\rfloor}.
+\]
+\end{lemma}
+\begin{proof}
+The empty domain is admissible. So is a countable union: on it take the first applicable chart and use a constant elsewhere. Take a sequence of domains with masses tending to the supremum. The union attains it, hence adjoining any other domain does not increase its mass.
+
+For $n=k+m$ split the sample into $x\in Z^k$ and $y\in Z^m$. For each fixed $y$ the $x$-section of $E$ is admissible, by fixing the other arguments in its chart. This preserves universal measurability by pushing a finite measure through the insertion map. The section is thus contained in $D$ modulo a null set which may depend on $y$. Fubini on the measurable domain gives $E\subseteq D\times Z^m$ modulo product-null sets. Every $y$-section for fixed $x$ is likewise an order-$m$ domain. Integrating its inductive bound over $D$ proves the claim; orders below $k$ use the trivial bound one.
+\end{proof}
+
+\begin{lemma}[Tilt]\label{lem:tilt}
+If $P$ is realizable and $A\in\DD$, then $w\mapsto P(E\cap F_{A_n(w)})$ is measurable for the completion of $P^n$ for each measurable $E$.
+\end{lemma}
+\begin{proof}
+Set $P_E=(P+P|_E)/(1+P(E))$, with $P|_E$ the unnormalized restriction. Then $P_E\le2P$, so $P_E$ is realizable. Also $P^n\ll P_E^n$ by finite products. Thus $L_{P_E}(A_n(w))$ is measurable modulo $P^n$. Subtract $L_P(A_n(w))$ from $(1+P(E))L_{P_E}(A_n(w))$.
+\end{proof}
+
+\begin{proof}[Proof of necessity in Theorem~\ref{thm:general}]
+Take a realizable $P$ and $A\in\DD$ whose risk does not tend to zero. For each $n$ the event that some classifier fits has full measure in the completion: a classifier of risk $\delta$ fits off a measurable set of measure at most $n\delta$, with $\delta$ arbitrarily small. Thus $A_n$ fits almost surely, even when no target is attained. Since the loss belongs to $[0,1]$, there is $a>0$ for which
+\[
+  T_n=\{w:A_n(w)\in V(w),\ L_P(A_n(w))\ge a\}
+\]
+has probability not tending to zero.
+
+For arbitrary $B\subseteq H$, declare $B$ negligible if the \emph{outer} probabilities of $T_n\cap\{A_n\in B\}$ tend to zero. Negligible sets form a proper ideal by subadditivity. Extend the dual filter to an ultrafilter $\UU$ on $H$. No member of $\UU$ is negligible, and $\{h:L_P(h)\ge a\}\in\UU$. For measurable $E$ set
+\[
+ \nu(E)=\lim_{h\to\UU}P(E\cap F_h).
+\]
+The limit exists in $[0,1]$. This finitely additive function is dominated by $P$, so continuity at the empty set makes it countably additive. In particular $\nu(Z)\ge a$.
+
+Fix $0<c<d<a$. A positive part $R$ of a Hahn decomposition of $\nu-dP$ has $P(R)>0$ and $\nu(E)\ge dP(E)$ for all measurable $E\subseteq R$. For every finite list of positive-mass $E_j\subseteq R$, the set
+\[
+ B=\{h:P(E_j\cap F_h)>cP(E_j)\text{ for all }j\}
+\]
+belongs to $\UU$ by the strict slack. Hence $T_n\cap\{A_n\in B\}$ has nonvanishing outer probability along a subsequence. For this particular $B$ the event is measurable in the completion by Lemma~\ref{lem:tilt}. Take a measurable subset of equal mass and use $A_n$ on it as a chart. Lemma~\ref{lem:block} forces $p=1$ at every order $k$, on pain of exponential decay. This gives full domains for the specified tests.
+
+Choose $t$ with $L_P(t)<P(R)$. For one bit $b$, the set $W=R\cap F_t^c\cap\{y=b\}$ has positive mass. Put $Q=P(\,\cdot\,|W)$. For any positive-$Q$ tests replace $E_j$ by $E_j\cap W$ above. Since $Q^k\ll P^k$, the same chart has full $Q^k$-mass. Divide its inequalities by $P(W)$ to obtain \eqref{eq:battery}. The constants and law are independent of the order and the tests.
+\end{proof}
+
+\paragraph{An envelope variant.}
+Remark~2 of \cite{hx} uses the supremum of the risks in a version space. On arbitrary measurable spaces we can characterize this convention even without selectors. Set
+\[
+ p_n(B)=(P^n)^*\{w:V(w)\cap B\ne\varnothing\},
+\]
+where $*$ denotes outer measure. Then $p_{m+n}(B)\le p_m(B)p_n(B)$ by taking measurable supersets in each block. Thus nonvanishing at unbounded sizes forces $p_k(B)=1$ for every $k$. Define envelope failure by the existence of a realizable $P$ and $a>0$ for which $p_n(\{L_P\ge a\})$ does not tend to zero. This is equivalent to Definition~\ref{def:pressure} with charts replaced by the requirement that the set of samples permitting a fit satisfying \eqref{eq:battery} have \emph{outer measure one}. Indeed, use the same ideal with $p_n(B\cap\{L_P\ge a\})$, then the same ultralimit, positive region and conditioning. Outer measure one is preserved on restricting to a positive-measure product region: every measurable superset already has null complement. Conversely use just $E_1=Z$. This argument does not identify outer measure one with being conull, or assume the existence of a maximizing rule. For the Borel model below, threshold events are completion-measurable and we can select a fit above any feasible threshold.
+
+\section{How a finite battery yields simultaneous errors}
+We prove (1)$\Rightarrow$(2) in Theorem~\ref{thm:cantor}. In the Borel model the risk maps are Borel by integration of a bounded Borel function. Thus Theorem~\ref{thm:general} yields $Q,c$, together with a teacher $t$ and a bit $b$. Set $S=F_t^c\cap\{y=b\}$, so $Q(S)=1$. We use a countable family $\A$ of tests consisting of all finite unions from a countable open basis of $Z$. There are countably many finite subfamilies, called batteries.
+
+Fix an ordered list of $k\ge1$ anchor positions. For each battery $u$ choose one chart $g_u$ as in \eqref{eq:battery}, omitting zero-mass tests. For almost every anchor tuple $x\in Z^k$ all these charts work at once. Fix such an $x\in S^k$ and put
+\[
+                  D_u=F_{g_u(x)}\cup S^c.
+\]
+Thus no $D_u$ contains an anchor, and $Q(E\cap D_u)\ge cQ(E)$ for all $E\in u$. The coating by $S^c$ will keep all limit points inside $S$ even when $S$ is not closed.
+
+\begin{lemma}[Tensor coverage]\label{lem:tensor}
+For any such fixed $x$ and each $m\ge0$, almost every tuple of $m$ additional points belongs to $D_u^m$ for some single battery $u$.
+\end{lemma}
+\begin{proof}
+Use an ultrafilter $\UUU$ refining the filter of tails in the batteries ordered by inclusion. As before $\lambda(E)=\lim_{u\to\UUU}Q(E\cap D_u)$ defines a measure dominated by $Q$. It satisfies $\lambda(E)\ge cQ(E)$ for every basic test $E$. In fact $\lambda\ge cQ$ on all Borel sets. If not, regularity gives a compact $K_0$ inside a violating set and an open $O$ containing it with $cQ(K_0)>\lambda(O)$. Cover $K_0$ by a finite union of basis opens inside $O$, a contradiction.
+
+For Borel $W\subseteq Z^m$, the setwise limit
+\[
+             M(W)=\lim_{u\to\UUU}Q^m(W\cap D_u^m)
+\]
+is again a measure, now dominated by $Q^m$. On rectangles it agrees with $\lambda^m$ by finite products. Uniqueness on rectangles therefore gives $M=\lambda^m\ge c^m Q^m$. Take $W$ to be the complement of the countable union of the $D_u^m$. Then $M(W)=0$, so $Q^m(W)=0$. The ultrafilter need not depend measurably on the anchors.
+\end{proof}
+
+It follows that for each $N$ and nonempty $s\subseteq\{1,\dots,N\}$, for almost every $N$-tuple $z$, some $u$ satisfies
+\begin{equation}\label{eq:row}
+ z_i\notin F_{g_u(z_s)}\cup S^c\quad\Longleftrightarrow\quad i\in s
+ \qquad(1\le i\le N).
+\end{equation}
+Here the chart uses only the entries $z_s$ in their specified order. To justify Fubini, for each fixed $u$ the success set is completion-measurable: the anchor projection is Borel, $g_u$ is universally measurable, and joint evaluation is Borel. Apply ordinary Fubini to a Borel representative of the countable union, noting that its difference from that union is contained in a product-null Borel set. There are only finitely many $s$, so the statement holds simultaneously for all of them. Any successful row has all entries distinct, by using a singleton anchor against another position. In particular no assumption that the original law is diffuse was needed.
+
+\section{From random rows to a Cantor set}
+Write $I_d=\{0,1\}^d$ and index a row of length $2^d$ by $I_d$. A plan chooses one battery for each nonempty $s\subseteq I_d$. There are countably many plans at each level. The union of their success sets in \eqref{eq:row} is conull.
+
+\begin{lemma}[Duplication]\label{lem:dup}
+If $R\subseteq Z^N$ is Borel of positive product measure, then an array of two independent points per position has positive probability of placing \emph{every} one-per-position transversal in $R$.
+\end{lemma}
+\begin{proof}
+Duplicate one coordinate. Conditional on the other coordinates, a section of probability $p$ is replaced by two successful choices with probability $p^2$. A positive integral of $p$ entails a positive integral of $p^2$. Regard the resulting event as a subset of a product with a doubled first coordinate, then duplicate the next coordinate. Repeating this argument enforces all the transversals simultaneously.
+\end{proof}
+
+Construct compact sets $R_d\subseteq Z^{I_d}$ of positive measure, each contained in the success set of one fixed plan. Require that each coordinate projection has diameter less than $1/(d+1)$ and all coordinate projections at the same level are pairwise disjoint. Require also that every row of $R_{d+1}$ projects into $R_d$ under \emph{every} selection of one of the two children for each parent.
+
+At level zero start with all rows. At each subsequent level start with the positive-measure event supplied by Lemma~\ref{lem:dup} applied to the preceding compact set. Intersect with a successful plan on a positive-measure subset, which exists by countability. Every row in the plan has pairwise distinct entries. Each such row has a product neighborhood of pairwise disjoint basis opens of the indicated small diameters. Use countability again to select one such box with positive intersection. A measurable subset of the intersection of equal measure exists by completion measurability. Inner regularity now supplies the required compact $R_d$.
+
+For a branch $p\in\CC$ the projections at the successive prefixes $p|d$ are nested nonempty compact sets with diameters tending to zero. Their intersection is a singleton $f(p)$. Disjoint projections and the diameter bound give a continuous injection $f:\CC\to Z$, hence a closed embedding.
+
+Fix a level $d$ and a choice of a branch $p_i$ through each $i\in I_d$. For $e>d$ choose an arbitrary row in $R_e$ and retain the coordinates $p_i|e$. This tuple lies in $R_d$: at each intermediate level these descendants occupy distinct cells, so the prescribed child choices extend to a full selection. As $e$ increases the tuples converge to $(f(p_i))_i$ by the diameter bound. The limit lies in $R_d$ by compactness. This step passes a \emph{closed relation on tuples} to the limit, not the possibly discontinuous classifiers or their selectors.
+
+In particular all leaves belong to $S$, using the singleton plan at level zero. For any fixed nonempty $s$ at level $d$, choose one leaf per cell in $s$. The plan gives one battery for $s$, and the classifier selected from these anchors does not depend on the remaining leaves. Varying one remaining leaf at a time in the preceding transversal argument shows that this \emph{same classifier} errs everywhere in every unoccupied cell.
+
+Finally, for finite nonempty anchors in the branch space and a compact set disjoint from them, take $d$ large enough to separate the anchors and avoid the compact set in every occupied cylinder. Such a $d$ exists because the decreasing union of their level-$d$ cylinders intersects over all $d$ in precisely the finite anchor set. Project $f$ to $X$. Since all labels are $b$, projection remains an embedding and the teacher is constant on its image. The classifier just constructed proves \eqref{eq:pat}.
+
+\section{High-risk tie breaks and the role of selection}
+Suppose (2) in Theorem~\ref{thm:cantor} holds. Put any diffuse Borel probability on $\CC$ (for example, fair independent bits), transport it to $K$, and attach label $b$ to get $Q$. Its teacher $t$ is exact. After any nonempty finite sample from this labeled set, the distinct observed inputs form a finite nonempty set of mass zero. For each $r<1$ inner regularity gives a disjoint compact subset of $K$ with mass greater than $r$. Condition \eqref{eq:pat} supplies a sample fit of risk greater than $r$. This is only a pointwise existence assertion so far.
+
+The following classical selection fact is a form of Jankov--von Neumann uniformization \cite[\S18]{kechris}. We give details to identify exactly where measurability enters.
+\begin{lemma}[Borel selection]\label{lem:jvn}
+Let $U,H$ be standard Borel and $H\ne\varnothing$. A Borel relation $R\subseteq U\times H$ has universally measurable projection on $U$ and a universally measurable function $a:U\to H$ satisfying $(u,a(u))\in R$ throughout that projection.
+\end{lemma}
+\begin{proof}
+Give the spaces compatible Polish topologies. The empty relation is immediate. Otherwise write $R$ as the range of a continuous map $(G,J):\N^{\N}\to U\times H$ by the standard coding of nonempty analytic sets. For each finite prefix $s$ let $P_s=G([s])$, where $[s]$ is its cylinder.
+
+First show that the range of any such $G$ belongs to every finite-measure completion. Fix a finite measure $\mu$ and choose a measurable hull $Z_s\supseteq P_s$ of mass $\mu^*(P_s)$ inside $\overline{P_s}$ by intersecting a measurable hull with that closure. The measurable set $Z_s\cap\bigcup_i Z_{si}$ contains $P_s$, so it exhausts $Z_s$ modulo null sets. Simultaneously for every $s$, outside a single null set, membership in $Z_s$ implies membership in at least one $Z_{si}$. Thus almost every $u\in Z_{\varnothing}$ admits a branch $p$ with $u\in\overline{P_{p|n}}$ for every $n$. Continuity forces $G(p)=u$: if not, choose disjoint neighborhoods of the two points and map a sufficiently long cylinder into the neighborhood of $G(p)$. This proves the assertion for the range, since the root hull contains it. Each $P_s$ is itself analytic, being a continuous image of a cylinder, and is universally measurable by the same assertion applied to its code.
+
+Now use the \emph{actual} sets $P_s$, not the measure-dependent hulls. At each prefix choose the least $i$ with $u\in P_{si}$, or zero if none exists. The resulting branch $p(u)$ is universally measurable by induction on its digits and countability of the prefixes. On the projection, exact prefix membership persists since $P_s=\bigcup_i P_{si}$. Thus $G(p(u))=u$, and $J(p(u))$ is the required total selector.
+\end{proof}
+
+For fixed $Q$ and a prescribed schedule $r_n<1$ apply Lemma~\ref{lem:jvn} to the level sets of the Borel integer score
+\[
+              2\sum_{i=1}^n \ind\{w_i\in F_h\}
+                      +\ind\{L_Q(h)\le r_n\}.
+\]
+Use the least nonempty level at each input; this is a countable measurable choice in every completion. The rule minimizes empirical error everywhere, including inconsistent samples, and selects a fit above $r_n$ whenever one exists. In particular $R_n(Q,A)\ge r_n$ at every size, proving (3). Taking a fixed positive lower bound proves (1). Notice that the distribution was chosen before the schedule, the same rule sequence works for all sizes, and no maximizer of the true error was claimed.
+
+\paragraph{Relation to the formal derivation.}
+The proof above uses Theorem~\ref{thm:general} in the Borel case. The formal derivation also verifies a route through the envelope variant: failure of an actual learner implies envelope failure by the upper bound $R_n(P,A)\le a+p_n(\{L_P\ge a\})$. For a finite battery and fixed list of anchors the relation requiring a fit and the finitely many non-strict inequalities $Q(E\cap F_h)\ge cQ(E)$ is Borel by integration. Its projection has outer measure one by the strict version, omitting null tests, hence is conull by Lemma~\ref{lem:jvn}. This gives the selectors used in Lemma~\ref{lem:tensor}. The high-risk score gives the reverse implication. In particular one never applies measurable selection to the condition of disagreeing on an entire compact set.
+
+\newpage
+\paragraph{Output encodings.}
+If different indices denote the same classifier, the obstruction does not see the repetitions. Suppose the output is instead the set of distinct classifiers with a sigma algebra making the quotient map from indices measurable (for example the sigma algebra generated by point evaluations), and consider rules whose expected risks are defined. On the negative side the selected bad rule descends by composition. On the positive side no measurable lift of a rule is needed: its risk is bounded by the version-space envelope, which converges in probability to zero in the absence of the obstruction, and is bounded by one. Thus the answer is unchanged. Without a measurable parametrization of the class we assert only Theorem~\ref{thm:general} and the separately stated outer-envelope criterion.
+
+\section{Verification and limits of the claim}
+The Lean development is divided into six modules. \texttt{Fusion} implements duplication, small disjoint coordinate projections and the all-transversals limit. \texttt{Charges} handles dominated ultralimits, Hahn decomposition and the outer criterion. \texttt{Tensor} proves simultaneous coverage and constructs templates. \texttt{Dichotomy} treats the Cantor obstruction, empirical minimization and the two explicit selection interfaces. \texttt{Selectors} proves those interfaces for Borel families, including Lemma~\ref{lem:jvn}. \texttt{Arbitrary} proves Theorem~\ref{thm:general}, the uniformity in rules, the independent mixture bound and the lower bounds in Theorem~\ref{thm:cantor}(3). The main equivalences are \texttt{Anchor.borelCriterion}, \texttt{Anchor.obstructionCollapse} and \texttt{Anchor.measurableCriterion}. The last works directly on labeled examples with arbitrary measurable error sets and a measurable binary color, specialized here to the observed label.
+
+The finite verification script checks the local identities with integers and rational numbers, including all $65{,}536$ subsets of the binary four-dimensional cube, tilt comparisons and minimization on both consistent and inconsistent samples. Such tests cannot prove existence of an infinite Cantor set. The proof uses no computability, finite-dimensional parametrization or prior attainment of the realizable target. It does not classify agnostic convergence or characterize when \emph{some} tie break succeeds, and it does not discard the chart requirement on a completely arbitrary measurable family.
+
+\begin{thebibliography}{9}
+\bibitem{hx} S.~Hanneke and M.~Xu.
+\href{https://proceedings.neurips.cc/paper_files/paper/2024/file/d2e48b68e0b91f8b1c2ac8acb929c5e5-Paper-Conference.pdf}{Universal rates of empirical risk minimization}.
+\emph{Advances in Neural Information Processing Systems} 37, 2024.
+\bibitem{hx25} S.~Hanneke and M.~Xu.
+\href{https://proceedings.mlr.press/v291/hanneke25b.html}{Universal rates of ERM for agnostic learning}.
+\emph{Proceedings of the 38th Conference on Learning Theory}, PMLR 291:2666--2703, 2025.
+\bibitem{kechris} A.~S.~Kechris.
+\href{https://doi.org/10.1007/978-1-4612-4190-4}{\emph{Classical Descriptive Set Theory}}.
+Graduate Texts in Mathematics 156, Springer, 1995.
+\bibitem{vh} R.~van Handel.
+\href{https://arxiv.org/abs/1009.4434}{The universal Glivenko--Cantelli property}.
+\emph{Probability Theory and Related Fields} 155:911--934, 2013.
+\end{thebibliography}
+\end{document}

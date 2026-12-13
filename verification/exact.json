@@ -1,0 +1,35 @@
+{
+  "blocks": {
+    "block_inequalities": 26775,
+    "classes": 255,
+    "threshold_cases": 1785
+  },
+  "boxes": [
+    {
+      "alphabet": 2,
+      "dimension": 4,
+      "pairs": 256,
+      "subsets": 65536
+    },
+    {
+      "alphabet": 3,
+      "dimension": 2,
+      "pairs": 81,
+      "subsets": 512
+    }
+  ],
+  "cylinders": {
+    "depth": 3,
+    "transversals_with_anchors": 65280
+  },
+  "selectors": {
+    "feasible_high_fits": 16386,
+    "inconsistent_inputs": 16863,
+    "lexicographic_cases": 71400,
+    "tilt_comparisons": 512
+  },
+  "tensor": {
+    "dominated_tensor_cases": 13797,
+    "positive_outsider_relations": 511
+  }
+}

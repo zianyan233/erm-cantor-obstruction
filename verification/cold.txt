@@ -1,0 +1,23 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Fusion passed 3
+Charges passed 5
+Tensor passed 8
+Dichotomy passed 11
+Selectors passed 14
+Arbitrary passed 17
+probes passed 20
+Anchor.characterization ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.cantorFromPools ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.cantorCriterion ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.binarySharp ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.ermCriterion ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.worstCase ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.selectBorel ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.borelCriterion ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.borelDichotomy ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.measurableCriterion ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.uniformInRules ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.obstructionCollapse ['Classical.choice', 'Quot.sound', 'propext']
+Anchor.mixtureBound ['Classical.choice', 'Quot.sound', 'propext']
+188 theorems checked; only standard axioms.
+Lean replay passed 20
