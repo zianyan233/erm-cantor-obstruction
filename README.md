@@ -1,5 +1,7 @@
 # A Cantor Obstruction to Universal Learning by Empirical Risk Minimization
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25144032.svg)](https://doi.org/10.5281/zenodo.25144032)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · [Preprint](paper/main.pdf) · [Source](paper/main.tex) · [Proof audit](AUDIT.md) · [Independent check](review/REVIEW.md)
 
 When does **every** empirical risk minimizer learn every fixed realizable distribution? Hanneke and Xu put the qualitative question this way on [page 4 of their NeurIPS 2024 paper](https://proceedings.neurips.cc/paper_files/paper/2024/file/d2e48b68e0b91f8b1c2ac8acb929c5e5-Paper-Conference.pdf#page=4):
